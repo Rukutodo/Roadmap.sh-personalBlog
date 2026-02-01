@@ -10,10 +10,18 @@ function EditArticle() {
   const [content, setContent] = useState('');
 
   useEffect(() => {
-    if (localStorage.getItem('isAuth') !== 'true') {
-      navigate('/login');
-      return;
-    }
+    const checkAuth = () => {
+      if (localStorage.getItem('isAuth') !== 'true') {
+        navigate('/login');
+        return false;
+      }
+      return true;
+    };
+
+    if (!checkAuth()) return;
+
+    window.addEventListener('storage', checkAuth);
+    const authInterval = setInterval(checkAuth, 500);
 
     // Fetch from API
     fetch(`http://localhost:5000/articles/${id}`)
@@ -26,6 +34,11 @@ function EditArticle() {
         setContent(article.content);
       })
       .catch(() => navigate('/'));
+
+    return () => {
+      window.removeEventListener('storage', checkAuth);
+      clearInterval(authInterval);
+    };
   }, [id, navigate]);
 
   const handleSubmit = (e) => {

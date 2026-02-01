@@ -3,25 +3,36 @@ import { Link } from 'react-router-dom'
 import './App.css'
 
 function App() {
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(localStorage.getItem('isAuth') === 'true');
   const [articles, setArticles] = useState([]);
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
 
   useEffect(() => {
-    // 1. Check Auth
-    const isAuth = localStorage.getItem('isAuth') === 'true';
-    setIsAdmin(isAuth);
+    const checkAuth = () => {
+      const isAuth = localStorage.getItem('isAuth') === 'true';
+      if (isAdmin !== isAuth) {
+        setIsAdmin(isAuth);
+      }
+    };
 
-    // 2. Set Theme
+    window.addEventListener('storage', checkAuth);
+    const authInterval = setInterval(checkAuth, 500);
+
+    // Set Theme
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
 
-    // 3. Fetch Articles from API
+    // Fetch Articles from API
     fetch('http://localhost:5000/articles')
       .then(res => res.json())
       .then(data => setArticles(data))
       .catch(err => console.error("Error fetching data:", err));
-  }, [theme]); // Re-run when theme changes
+
+    return () => {
+      window.removeEventListener('storage', checkAuth);
+      clearInterval(authInterval);
+    };
+  }, [theme, isAdmin]); // Re-run when theme or isAdmin state changes
 
   const toggleTheme = () => {
     setTheme(prev => prev === 'light' ? 'dark' : 'light');

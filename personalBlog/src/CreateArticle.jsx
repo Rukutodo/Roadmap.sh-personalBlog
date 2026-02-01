@@ -9,9 +9,21 @@ function CreateArticle() {
   const [content, setContent] = useState('');
 
   useEffect(() => {
-    if (localStorage.getItem('isAuth') !== 'true') {
-      navigate('/login');
-    }
+    const checkAuth = () => {
+      if (localStorage.getItem('isAuth') !== 'true') {
+        navigate('/login');
+      }
+    };
+
+    checkAuth();
+
+    window.addEventListener('storage', checkAuth);
+    const authInterval = setInterval(checkAuth, 500);
+
+    return () => {
+      window.removeEventListener('storage', checkAuth);
+      clearInterval(authInterval);
+    };
   }, [navigate]);
 
   const handleSubmit = (e) => {
