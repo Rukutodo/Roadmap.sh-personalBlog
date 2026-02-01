@@ -46,7 +46,7 @@ npm run dev
 ```
 
 ## 🔗 Project Link
-Repository: [https://github.com/Rukutodo/Roadmap.sh-personalBlog.git](https://github.com/Rukutodo/Roadmap.sh-personalBlog.git)
+*Created as part of the roadmap.sh upskilling journey.*
+https://roadmap.sh/projects/personal-blog
 
 ---
-*Created as part of the roadmap.sh upskilling journey.*
