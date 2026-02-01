@@ -1,16 +1,52 @@
-# React + Vite
+# Personal Blog Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive personal blog built with React and Vite. This project features a dynamic article management system, admin authentication, and a polished UI with dark mode support.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Dynamic Article Rendering**: Articles are fetched and managed via a local API.
+- **Admin Authentication**: Secure access to creation and management tools.
+- **Full CRUD Operations**: Create, Read, Update, and Delete articles.
+- **Theming**: Integrated Dark and Light mode with persistent user preference.
+- **Modern UI/UX**: Smooth transitions, animations, and clean Poppins typography.
+- **Responsive Design**: Works across different screen sizes.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend**: React 19, Vite
+- **Routing**: React Router DOM
+- **State Management**: React Hooks (useState, useEffect)
+- **Backend Simulation**: JSON-Server
+- **Styling**: CSS Variables, CSS Animations
 
-## Expanding the ESLint configuration
+## 🏁 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 1. Clone the repository
+```bash
+git clone https://github.com/Rukutodo/Roadmap.sh-personalBlog.git
+cd personalBlog
+```
+
+### 2. Install dependencies
+```bash
+npm install
+```
+
+### 3. Start the Backend (API)
+Open a separate terminal and run:
+```bash
+npm run server
+```
+*The server will run on `http://localhost:5000`*
+
+### 4. Start the Frontend
+In your main terminal, run:
+```bash
+npm run dev
+```
+
+## 🔗 Project Link
+Repository: [https://github.com/Rukutodo/Roadmap.sh-personalBlog.git](https://github.com/Rukutodo/Roadmap.sh-personalBlog.git)
+
+---
+*Created as part of the roadmap.sh upskilling journey.*
