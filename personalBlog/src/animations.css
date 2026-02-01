@@ -1,0 +1,49 @@
+/* Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Transitions & Utility Classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.hover-scale {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-scale:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Button Pulse Effect */
+@keyframes pulse-blue {
+  0% { box-shadow: 0 0 0 0 rgba(66, 146, 234, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(66, 146, 234, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(66, 146, 234, 0); }
+}
+
+.btn-pulse:active {
+  animation: pulse-blue 0.3s;
+}
+
+/* Page Transitions */
+.page-transition {
+  animation: scaleIn 0.3s ease-out;
+}
